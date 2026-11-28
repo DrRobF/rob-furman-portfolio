@@ -27,7 +27,7 @@ const SHOTS = [
   ]],
 ];
 
-export function CardSwitch() {
+export function CardSwitch({ known = [] }) {
   const [tab, setTab] = useState('card');
 
   return (
@@ -41,7 +41,7 @@ export function CardSwitch() {
         </button>
       </div>
 
-      {tab === 'card' ? <Card /> : null}
+      {tab === 'card' ? <Card known={known} /> : null}
 
       {tab === 'shots' ? (
         <div>
