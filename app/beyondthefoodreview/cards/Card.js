@@ -45,6 +45,38 @@ export function Card() {
     }
   }, []);
 
+  const draft = { restaurant, city, visitedOn, notes, scores };
+  useEffect(() => {
+    if (!restaurant && Object.keys(scores).length === 0) return;
+    try {
+      localStorage.setItem('btf_draft', JSON.stringify(draft));
+    } catch {
+      /* ignore */
+    }
+  });
+
+  useEffect(() => {
+    try {
+      const d = JSON.parse(localStorage.getItem('btf_draft') || 'null');
+      if (!d) return;
+      setRestaurant(d.restaurant || '');
+      setCity(d.city || '');
+      setVisitedOn(d.visitedOn || '');
+      setNotes(d.notes || '');
+      setScores(d.scores || {});
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  function clearDraft() {
+    try {
+      localStorage.removeItem('btf_draft');
+    } catch {
+      /* ignore */
+    }
+  }
+
   function rememberName(value) {
     setScoutName(value);
     try {
@@ -54,9 +86,11 @@ export function Card() {
     }
   }
 
-  const isHost = /rob\s*furman/i.test(scoutName);
+  const isHost = /^(dr\.?\s*)?rob\b/i.test(scoutName.trim());
   const [notes, setNotes] = useState('');
   const [state, setState] = useState({ kind: 'idle', msg: '' });
+  const [needsCode, setNeedsCode] = useState(false);
+  const [code, setCode] = useState('');
 
   const { total, count } = useMemo(() => {
     const vals = Object.values(scores).filter((v) => typeof v === 'number');
@@ -78,14 +112,22 @@ export function Card() {
     setCity('');
     setVisitedOn('');
     setNotes('');
+    clearDraft();
     // scoutName deliberately survives a reset — same person, next restaurant.
     setState({ kind: 'idle', msg: '' });
   }
 
   async function submit() {
+    setNeedsCode(false);
     if (!restaurant.trim()) return setState({ kind: 'err', msg: 'Restaurant name first.' });
     if (!scoutName.trim()) return setState({ kind: 'err', msg: 'Put your name in "Scored by" so the card gets credited.' });
-    if (count < CATEGORIES.length) return setState({ kind: 'err', msg: 'All seven categories need a score.' });
+    if (count < CATEGORIES.length) {
+      const missing = CATEGORIES.filter((c) => scores[c.key] == null).map((c) => c.label);
+      return setState({
+        kind: 'err',
+        msg: `Still unscored: ${missing.join(', ')}.`,
+      });
+    }
 
     setState({ kind: 'busy', msg: 'Posting to the leaderboard…' });
     try {
@@ -98,13 +140,33 @@ export function Card() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
+        clearDraft();
         setState({ kind: 'ok', msg: `Posted — ${restaurant.trim()} scored ${total}/${MAX}.` });
-        setTimeout(reset, 2200);
+        setTimeout(reset, 2600);
+      } else if (res.status === 401) {
+        // The card is safe on the device; re-enter the code and post again.
+        setNeedsCode(true);
+        setState({ kind: 'err', msg: 'Your scout code has expired. Enter it again — your card is saved.' });
       } else {
-        setState({ kind: 'err', msg: data.error || 'Could not save.' });
+        setState({ kind: 'err', msg: data.error || 'Could not save. Your card is saved, try again.' });
       }
     } catch {
-      setState({ kind: 'err', msg: 'Could not reach the server.' });
+      setState({ kind: 'err', msg: 'Could not reach the server. Your card is saved, try again.' });
+    }
+  }
+
+  async function reauth() {
+    const res = await fetch('/api/btf/gate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ passcode: code }),
+    });
+    if (res.ok) {
+      setNeedsCode(false);
+      setCode('');
+      submit();
+    } else {
+      setState({ kind: 'err', msg: 'That code did not work.' });
     }
   }
 
@@ -167,6 +229,27 @@ export function Card() {
             : 'The detail Rob should mention on camera.'} />
       </div>
 
+      {state.msg ? (
+        <div className={state.kind === 'ok' ? s.statusOk : s.statusErr} role="status" aria-live="polite">
+          {state.msg}
+          {needsCode ? (
+            <div className={s.reauth}>
+              <input
+                className={s.input}
+                type="password"
+                value={code}
+                autoComplete="off"
+                placeholder="Scout code"
+                onChange={(e) => setCode(e.target.value)}
+              />
+              <button type="button" className={s.btn} onClick={reauth}>
+                Unlock and post
+              </button>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
       <div className={s.totalBar}>
         <div>
           <div className={s.totalLab}>Score</div>
@@ -183,7 +266,6 @@ export function Card() {
           </button>
         </div>
       </div>
-      {state.msg ? <p className={state.kind === 'ok' ? s.ok : s.err}>{state.msg}</p> : null}
     </div>
   );
 }

@@ -193,3 +193,16 @@
 .visitDate { font-size: 16px; font-weight: 650; }
 .visitScore { margin-left: auto; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .visitWho { font-size: 14px; color: var(--btf-dim); margin: 0 0 13px; }
+
+/* ---- submit status ----
+   Sits ABOVE the sticky total bar. Anything below that bar is off-screen on a
+   phone, which is how a failed submit once looked like a successful one. */
+.statusErr, .statusOk {
+  border-radius: 12px; padding: 13px 15px; margin: 18px 0 0;
+  font-size: 15px; line-height: 1.5; border: 1px solid;
+}
+.statusErr { background: #2a2418; border-color: var(--btf-accent); color: #f7e3b8; }
+.statusOk { background: #16252e; border-color: var(--btf-accent2); color: #cfe8f7; }
+.reauth { display: flex; gap: 9px; margin-top: 11px; }
+.reauth .input { flex: 1; }
+.reauth .btn { width: auto; margin: 0; padding: 11px 18px; white-space: nowrap; }
