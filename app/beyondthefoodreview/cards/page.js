@@ -2,7 +2,7 @@ import { cookies } from 'next/headers';
 import Link from 'next/link';
 import s from '../btf.module.css';
 import { pageMeta } from '../../lib/seo';
-import { GATE_COOKIE, gateToken } from '../../../lib/btf';
+import { GATE_COOKIE, fetchRestaurantNames, gateToken } from '../../../lib/btf';
 import { Gate } from './Gate';
 import { CardSwitch } from './CardSwitch';
 
@@ -15,9 +15,18 @@ export const metadata = pageMeta({
   noindex: true,
 });
 
-export default function CardsPage() {
+export default async function CardsPage() {
   const token = gateToken();
   const authed = Boolean(token) && cookies().get(GATE_COOKIE)?.value === token;
+
+  let known = [];
+  if (authed) {
+    try {
+      known = await fetchRestaurantNames();
+    } catch {
+      /* suggestions are a convenience, not a requirement */
+    }
+  }
 
   return (
     <div className={s.wrap}>
@@ -33,7 +42,7 @@ export default function CardsPage() {
               lands on the public leaderboard straight away.
             </p>
             <div style={{ marginTop: 28 }}>
-              <CardSwitch />
+              <CardSwitch known={known} />
             </div>
           </>
         ) : (

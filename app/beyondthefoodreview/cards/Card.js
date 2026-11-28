@@ -27,7 +27,7 @@ function band(total, count) {
   return 'Call the health department';
 }
 
-export function Card() {
+export function Card({ known = [] }) {
   const [scores, setScores] = useState({});
   const [restaurant, setRestaurant] = useState('');
   const [city, setCity] = useState('');
@@ -117,6 +117,16 @@ export function Card() {
     setState({ kind: 'idle', msg: '' });
   }
 
+  const match = known.find(
+    (k) => k.restaurant.trim().toLowerCase() === restaurant.trim().toLowerCase()
+  );
+
+  function pickRestaurant(value) {
+    setRestaurant(value);
+    const hit = known.find((k) => k.restaurant.trim().toLowerCase() === value.trim().toLowerCase());
+    if (hit?.city && !city.trim()) setCity(hit.city);
+  }
+
   async function submit() {
     setNeedsCode(false);
     if (!restaurant.trim()) return setState({ kind: 'err', msg: 'Restaurant name first.' });
@@ -175,8 +185,23 @@ export function Card() {
       <div className={s.fields}>
         <div>
           <label className={s.label} htmlFor="btf-rest">Restaurant</label>
-          <input id="btf-rest" className={s.input} value={restaurant}
-            onChange={(e) => setRestaurant(e.target.value)} placeholder="Name" />
+          <input
+            id="btf-rest"
+            className={s.input}
+            list="btf-known"
+            autoComplete="off"
+            value={restaurant}
+            onChange={(e) => pickRestaurant(e.target.value)}
+            placeholder="Name"
+          />
+          <datalist id="btf-known">
+            {known.map((k) => <option key={k.label} value={k.restaurant} />)}
+          </datalist>
+          {match ? (
+            <p className={s.matchHint}>
+              Already on the board{match.city ? ` in ${match.city}` : ''} — this will join it.
+            </p>
+          ) : null}
         </div>
         <div>
           <label className={s.label} htmlFor="btf-city">City</label>
