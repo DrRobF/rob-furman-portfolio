@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import s from '../btf.module.css';
+import { tidyCity } from '../../../lib/city';
 
 const CATEGORIES = [
   { key: 'shaker', label: 'The Shaker Test', hint: 'Flow, crust, ground pepper or dust. Shake onto a dark napkin.' },
@@ -17,6 +18,44 @@ const CATEGORIES = [
 ];
 
 const MAX = CATEGORIES.length * 10;
+
+// The leaderboard groups cards by a key Postgres generates from the name and
+// the city, so "Toro Japanese" and "Toro Japanese Steakhouse" become two
+// restaurants. Catch the near miss while it is still a text field.
+function norm(v) {
+  return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+}
+
+function editDistance(a, b) {
+  if (a === b) return 0;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j += 1) {
+      row[j] = Math.min(
+        prev[j] + 1,
+        row[j - 1] + 1,
+        prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+    prev = row;
+  }
+  return prev[b.length];
+}
+
+// A suggestion, not a correction: one obvious candidate or nothing.
+function nearMatch(typed, known) {
+  const t = norm(typed);
+  if (t.length < 4) return null;
+  const hits = known.filter((k) => {
+    const n = norm(k.restaurant);
+    if (!n || n === t) return false;
+    if (n.startsWith(t) || t.startsWith(n)) return true;
+    if (n.includes(t) || t.includes(n)) return true;
+    return editDistance(t, n) <= 2;
+  });
+  return hits.length === 1 ? hits[0] : null;
+}
 
 function band(total, count) {
   if (count < CATEGORIES.length) return `${CATEGORIES.length - count} to go`;
@@ -37,6 +76,7 @@ export function Card({ known = [] }) {
   const [state, setState] = useState({ kind: 'idle', msg: '' });
   const [needsCode, setNeedsCode] = useState(false);
   const [code, setCode] = useState('');
+  const posting = useRef(false);
 
   const isHost = /^(dr\.?\s*)?rob\b/i.test(scoutName.trim());
 
@@ -123,15 +163,48 @@ export function Card({ known = [] }) {
     (k) => k.restaurant.trim().toLowerCase() === restaurant.trim().toLowerCase()
   );
 
+  const suggestion = useMemo(
+    () => (match ? null : nearMatch(restaurant, known)),
+    [match, restaurant, known]
+  );
+
+  // Cities already on the board, so nobody has to spell one the same way twice.
+  const cities = useMemo(() => {
+    const seen = new Set();
+    for (const k of known) {
+      const c = tidyCity(k.city);
+      if (c) seen.add(c);
+    }
+    return [...seen].sort();
+  }, [known]);
+
   function pickRestaurant(value) {
     setRestaurant(value);
     const hit = known.find((k) => k.restaurant.trim().toLowerCase() === value.trim().toLowerCase());
     if (hit?.city && !city.trim()) setCity(hit.city);
   }
 
+  // Take the board's spelling and its city, so the generated key lines up.
+  function acceptSuggestion() {
+    if (!suggestion) return;
+    setRestaurant(suggestion.restaurant);
+    if (suggestion.city) setCity(suggestion.city);
+    setState({ kind: 'idle', msg: '' });
+  }
+
   async function submit() {
+    // A second tap before the first request lands used to post the card twice.
+    if (posting.current) return;
     setNeedsCode(false);
     if (!restaurant.trim()) return setState({ kind: 'err', msg: 'Restaurant name first.' });
+    const tidied = tidyCity(city);
+    if (!tidied) {
+      return setState({
+        kind: 'err',
+        msg: 'City too — the leaderboard groups by name and city, so a blank one splits the restaurant in two.',
+      });
+    }
+    if (tidied !== city) setCity(tidied);
     if (!scoutName.trim()) return setState({ kind: 'err', msg: 'Put your name in "Scored by" so the card gets credited.' });
     if (count < CATEGORIES.length) {
       const missing = CATEGORIES.filter((c) => scores[c.key] == null).map((c) => c.label);
@@ -141,13 +214,14 @@ export function Card({ known = [] }) {
       });
     }
 
+    posting.current = true;
     setState({ kind: 'busy', msg: 'Posting to the leaderboard…' });
     try {
       const res = await fetch('/api/btf/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          restaurant, city, visited_on: visitedOn, scout_name: scoutName, is_host: isHost, notes, ...scores,
+          restaurant, city: tidied, visited_on: visitedOn, scout_name: scoutName, is_host: isHost, notes, ...scores,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -164,6 +238,8 @@ export function Card({ known = [] }) {
       }
     } catch {
       setState({ kind: 'err', msg: 'Could not reach the server. Your card is saved, try again.' });
+    } finally {
+      posting.current = false;
     }
   }
 
@@ -204,11 +280,34 @@ export function Card({ known = [] }) {
               Already on the board{match.city ? ` in ${match.city}` : ''} — this will join it.
             </p>
           ) : null}
+          {suggestion ? (
+            <p className={s.matchHint}>
+              Did you mean{' '}
+              <button type="button" className={s.suggestBtn} onClick={acceptSuggestion}>
+                {suggestion.label}
+              </button>
+              ? Posting as typed starts a separate entry.
+            </p>
+          ) : null}
         </div>
         <div>
           <label className={s.label} htmlFor="btf-city">City</label>
-          <input id="btf-city" className={s.input} value={city}
-            onChange={(e) => setCity(e.target.value)} placeholder="Vero Beach, FL" />
+          <input
+            id="btf-city"
+            className={s.input}
+            list="btf-cities"
+            autoComplete="off"
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            onBlur={() => setCity((v) => tidyCity(v))}
+            placeholder="Type or pick a town"
+          />
+          <datalist id="btf-cities">
+            {cities.map((c) => <option key={c} value={c} />)}
+          </datalist>
+          {city.trim() && tidyCity(city) !== city.trim() ? (
+            <p className={s.matchHint}>Will be saved as {tidyCity(city)}.</p>
+          ) : null}
         </div>
         <div>
           <label className={s.label} htmlFor="btf-date">Visited</label>
