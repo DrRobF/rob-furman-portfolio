@@ -17,9 +17,14 @@ export async function POST(request) {
   const restaurant = String(body.restaurant || '').trim().slice(0, 120);
   if (!restaurant) return Response.json({ ok: false, error: 'Restaurant name is required.' }, { status: 400 });
 
+  // restaurant_key is generated from restaurant + city, so a missing city
+  // silently forks one restaurant into two leaderboard entries.
+  const city = String(body.city || '').trim().slice(0, 80);
+  if (!city) return Response.json({ ok: false, error: 'City is required.' }, { status: 400 });
+
   const row = {
     restaurant,
-    city: String(body.city || '').trim().slice(0, 80) || null,
+    city,
     visited_on: /^\d{4}-\d{2}-\d{2}$/.test(body.visited_on || '') ? body.visited_on : null,
     scout_name: String(body.scout_name || '').trim().slice(0, 80) || 'Anonymous scout',
     is_host: body.is_host === true,

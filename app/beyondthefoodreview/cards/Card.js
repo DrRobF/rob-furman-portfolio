@@ -18,6 +18,44 @@ const CATEGORIES = [
 
 const MAX = CATEGORIES.length * 10;
 
+// The leaderboard groups cards by a key Postgres generates from the name and
+// the city, so "Toro Japanese" and "Toro Japanese Steakhouse" become two
+// restaurants. Catch the near miss while it is still a text field.
+function norm(v) {
+  return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+}
+
+function editDistance(a, b) {
+  if (a === b) return 0;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j += 1) {
+      row[j] = Math.min(
+        prev[j] + 1,
+        row[j - 1] + 1,
+        prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+    prev = row;
+  }
+  return prev[b.length];
+}
+
+// A suggestion, not a correction: one obvious candidate or nothing.
+function nearMatch(typed, known) {
+  const t = norm(typed);
+  if (t.length < 4) return null;
+  const hits = known.filter((k) => {
+    const n = norm(k.restaurant);
+    if (!n || n === t) return false;
+    if (n.startsWith(t) || t.startsWith(n)) return true;
+    if (n.includes(t) || t.includes(n)) return true;
+    return editDistance(t, n) <= 2;
+  });
+  return hits.length === 1 ? hits[0] : null;
+}
+
 function band(total, count) {
   if (count < CATEGORIES.length) return `${CATEGORIES.length - count} to go`;
   if (total >= 90) return 'Immaculate — rare air';
@@ -123,15 +161,34 @@ export function Card({ known = [] }) {
     (k) => k.restaurant.trim().toLowerCase() === restaurant.trim().toLowerCase()
   );
 
+  const suggestion = useMemo(
+    () => (match ? null : nearMatch(restaurant, known)),
+    [match, restaurant, known]
+  );
+
   function pickRestaurant(value) {
     setRestaurant(value);
     const hit = known.find((k) => k.restaurant.trim().toLowerCase() === value.trim().toLowerCase());
     if (hit?.city && !city.trim()) setCity(hit.city);
   }
 
+  // Take the board's spelling and its city, so the generated key lines up.
+  function acceptSuggestion() {
+    if (!suggestion) return;
+    setRestaurant(suggestion.restaurant);
+    if (suggestion.city) setCity(suggestion.city);
+    setState({ kind: 'idle', msg: '' });
+  }
+
   async function submit() {
     setNeedsCode(false);
     if (!restaurant.trim()) return setState({ kind: 'err', msg: 'Restaurant name first.' });
+    if (!city.trim()) {
+      return setState({
+        kind: 'err',
+        msg: 'City too — the leaderboard groups by name and city, so a blank one splits the restaurant in two.',
+      });
+    }
     if (!scoutName.trim()) return setState({ kind: 'err', msg: 'Put your name in "Scored by" so the card gets credited.' });
     if (count < CATEGORIES.length) {
       const missing = CATEGORIES.filter((c) => scores[c.key] == null).map((c) => c.label);
@@ -202,6 +259,15 @@ export function Card({ known = [] }) {
           {match ? (
             <p className={s.matchHint}>
               Already on the board{match.city ? ` in ${match.city}` : ''} — this will join it.
+            </p>
+          ) : null}
+          {suggestion ? (
+            <p className={s.matchHint}>
+              Did you mean{' '}
+              <button type="button" className={s.suggestBtn} onClick={acceptSuggestion}>
+                {suggestion.label}
+              </button>
+              ? Posting as typed starts a separate entry.
             </p>
           ) : null}
         </div>
