@@ -33,6 +33,12 @@ export function Card({ known = [] }) {
   const [city, setCity] = useState('');
   const [visitedOn, setVisitedOn] = useState('');
   const [scoutName, setScoutName] = useState('');
+  const [notes, setNotes] = useState('');
+  const [state, setState] = useState({ kind: 'idle', msg: '' });
+  const [needsCode, setNeedsCode] = useState(false);
+  const [code, setCode] = useState('');
+
+  const isHost = /^(dr\.?\s*)?rob\b/i.test(scoutName.trim());
 
   // Whoever used this phone last stays filled in, so nobody has to remember
   // which card is "theirs".
@@ -45,15 +51,17 @@ export function Card({ known = [] }) {
     }
   }, []);
 
-  const draft = { restaurant, city, visitedOn, notes, scores };
   useEffect(() => {
     if (!restaurant && Object.keys(scores).length === 0) return;
     try {
-      localStorage.setItem('btf_draft', JSON.stringify(draft));
+      localStorage.setItem(
+        'btf_draft',
+        JSON.stringify({ restaurant, city, visitedOn, notes, scores })
+      );
     } catch {
       /* ignore */
     }
-  });
+  }, [restaurant, city, visitedOn, notes, scores]);
 
   useEffect(() => {
     try {
@@ -85,12 +93,6 @@ export function Card({ known = [] }) {
       /* ignore */
     }
   }
-
-  const isHost = /^(dr\.?\s*)?rob\b/i.test(scoutName.trim());
-  const [notes, setNotes] = useState('');
-  const [state, setState] = useState({ kind: 'idle', msg: '' });
-  const [needsCode, setNeedsCode] = useState(false);
-  const [code, setCode] = useState('');
 
   const { total, count } = useMemo(() => {
     const vals = Object.values(scores).filter((v) => typeof v === 'number');
