@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import s from '../btf.module.css';
+import { tidyCity } from '../../../lib/city';
 
 const CATEGORIES = [
   { key: 'shaker', label: 'The Shaker Test', hint: 'Flow, crust, ground pepper or dust. Shake onto a dark napkin.' },
@@ -75,6 +76,7 @@ export function Card({ known = [] }) {
   const [state, setState] = useState({ kind: 'idle', msg: '' });
   const [needsCode, setNeedsCode] = useState(false);
   const [code, setCode] = useState('');
+  const posting = useRef(false);
 
   const isHost = /^(dr\.?\s*)?rob\b/i.test(scoutName.trim());
 
@@ -166,6 +168,16 @@ export function Card({ known = [] }) {
     [match, restaurant, known]
   );
 
+  // Cities already on the board, so nobody has to spell one the same way twice.
+  const cities = useMemo(() => {
+    const seen = new Set();
+    for (const k of known) {
+      const c = tidyCity(k.city);
+      if (c) seen.add(c);
+    }
+    return [...seen].sort();
+  }, [known]);
+
   function pickRestaurant(value) {
     setRestaurant(value);
     const hit = known.find((k) => k.restaurant.trim().toLowerCase() === value.trim().toLowerCase());
@@ -181,14 +193,18 @@ export function Card({ known = [] }) {
   }
 
   async function submit() {
+    // A second tap before the first request lands used to post the card twice.
+    if (posting.current) return;
     setNeedsCode(false);
     if (!restaurant.trim()) return setState({ kind: 'err', msg: 'Restaurant name first.' });
-    if (!city.trim()) {
+    const tidied = tidyCity(city);
+    if (!tidied) {
       return setState({
         kind: 'err',
         msg: 'City too — the leaderboard groups by name and city, so a blank one splits the restaurant in two.',
       });
     }
+    if (tidied !== city) setCity(tidied);
     if (!scoutName.trim()) return setState({ kind: 'err', msg: 'Put your name in "Scored by" so the card gets credited.' });
     if (count < CATEGORIES.length) {
       const missing = CATEGORIES.filter((c) => scores[c.key] == null).map((c) => c.label);
@@ -198,13 +214,14 @@ export function Card({ known = [] }) {
       });
     }
 
+    posting.current = true;
     setState({ kind: 'busy', msg: 'Posting to the leaderboard…' });
     try {
       const res = await fetch('/api/btf/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          restaurant, city, visited_on: visitedOn, scout_name: scoutName, is_host: isHost, notes, ...scores,
+          restaurant, city: tidied, visited_on: visitedOn, scout_name: scoutName, is_host: isHost, notes, ...scores,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -221,6 +238,8 @@ export function Card({ known = [] }) {
       }
     } catch {
       setState({ kind: 'err', msg: 'Could not reach the server. Your card is saved, try again.' });
+    } finally {
+      posting.current = false;
     }
   }
 
@@ -273,8 +292,22 @@ export function Card({ known = [] }) {
         </div>
         <div>
           <label className={s.label} htmlFor="btf-city">City</label>
-          <input id="btf-city" className={s.input} value={city}
-            onChange={(e) => setCity(e.target.value)} placeholder="Vero Beach, FL" />
+          <input
+            id="btf-city"
+            className={s.input}
+            list="btf-cities"
+            autoComplete="off"
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            onBlur={() => setCity((v) => tidyCity(v))}
+            placeholder="Type or pick a town"
+          />
+          <datalist id="btf-cities">
+            {cities.map((c) => <option key={c} value={c} />)}
+          </datalist>
+          {city.trim() && tidyCity(city) !== city.trim() ? (
+            <p className={s.matchHint}>Will be saved as {tidyCity(city)}.</p>
+          ) : null}
         </div>
         <div>
           <label className={s.label} htmlFor="btf-date">Visited</label>
