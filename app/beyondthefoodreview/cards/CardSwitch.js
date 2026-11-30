@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import s from '../btf.module.css';
 import { Card } from './Card';
 import { Pending } from './Pending';
@@ -50,6 +51,8 @@ export function CardSwitch({ known = [], isHost = false, pending = [], entries =
           </button>
         ) : null}
       </div>
+
+      {isHost ? <div style={{ margin: '14px 0 22px' }}><Link className={s.btn} href="/beyondthefoodreview/cards/studio">Production Studio →</Link></div> : null}
 
       {tab === 'card' ? <Card known={known} /> : null}
 
