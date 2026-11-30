@@ -17,7 +17,7 @@ export const metadata = pageMeta({
 // becomes the hero backdrop behind the headline. One of the shaker-to-the-light
 // shots works better than anything stock: it is the actual brand, and nobody
 // else has it. Leave it null and the drawn shaker carries the hero instead.
-const HERO_PHOTO = null;
+const HERO_PHOTO = '/images/btf/hero.jpg';
 
 const SCALE = [
   [10, '9 – 10', 'Somebody is genuinely paying attention.'],
@@ -72,8 +72,9 @@ export default async function BeyondTheFoodReviewPage() {
       <section className={s.hero}>
         {HERO_PHOTO ? (
           <div className={s.heroPhoto} style={{ backgroundImage: `url(${HERO_PHOTO})` }} aria-hidden="true" />
-        ) : null}
-        <HeroShaker className={s.heroArt} />
+        ) : (
+          <HeroShaker className={s.heroArt} />
+        )}
         <div className={s.inner}>
           <p className={s.eyebrow}>Beyond the Food Review</p>
           <h1 className={s.h1}>
