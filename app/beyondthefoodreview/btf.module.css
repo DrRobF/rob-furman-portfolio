@@ -218,3 +218,25 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* the approval queue */
+.pendingScore { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 700; }
+
+.pendingScores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 10px 0 0;
+  font-size: 12.5px;
+}
+
+.pendingPip { white-space: nowrap; opacity: 0.85; }
+.pendingPip strong { font-variant-numeric: tabular-nums; }
+
+.pendingNotes {
+  margin: 12px 0 0;
+  padding-left: 11px;
+  border-left: 2px solid var(--btf-accent2);
+  font-size: 14px;
+  font-style: italic;
+}

@@ -1,12 +1,20 @@
 import { cookies } from 'next/headers';
-import { CATEGORIES, GATE_COOKIE, gateToken, insertScore, findRecentTwin } from '../../../../lib/btf';
+import {
+  CATEGORIES, GATE_COOKIE, HOST_COOKIE, gateToken, hostToken, insertScore, findRecentTwin,
+} from '../../../../lib/btf';
 import { tidyCity } from '../../../../lib/city';
 
 export async function POST(request) {
   const token = gateToken();
-  if (!token || cookies().get(GATE_COOKIE)?.value !== token) {
+  const jar = cookies();
+  if (!token || jar.get(GATE_COOKIE)?.value !== token) {
     return Response.json({ ok: false, error: 'Not signed in.' }, { status: 401 });
   }
+
+  // Host is decided by the cookie, not by the name typed into "Scored by":
+  // the host's own cards go straight to the board, a scout's wait for review.
+  const host = hostToken();
+  const isHost = Boolean(host) && jar.get(HOST_COOKIE)?.value === host;
 
   let body;
   try {
@@ -28,7 +36,8 @@ export async function POST(request) {
     city,
     visited_on: /^\d{4}-\d{2}-\d{2}$/.test(body.visited_on || '') ? body.visited_on : null,
     scout_name: String(body.scout_name || '').trim().slice(0, 80) || 'Anonymous scout',
-    is_host: body.is_host === true,
+    is_host: isHost,
+    approved: isHost,
     notes: String(body.notes || '').trim().slice(0, 1200) || null,
   };
 
@@ -44,10 +53,10 @@ export async function POST(request) {
     // A double tap, a retry after a dropped response, or an impatient reload
     // all arrive as a second identical card. Treat it as the same post.
     const twin = await findRecentTwin(row);
-    if (twin) return Response.json({ ok: true, row: twin, duplicate: true });
+    if (twin) return Response.json({ ok: true, row: twin, duplicate: true, queued: !isHost });
 
     const created = await insertScore(row);
-    return Response.json({ ok: true, row: created });
+    return Response.json({ ok: true, row: created, queued: !isHost });
   } catch (err) {
     console.error('[btf] submit failed', err);
     return Response.json({ ok: false, error: 'Could not save. Try again.' }, { status: 500 });
