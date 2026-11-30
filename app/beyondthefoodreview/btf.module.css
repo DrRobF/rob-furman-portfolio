@@ -254,3 +254,6 @@
 
 .gateFoot .gate { margin: 0; flex: 1 1 auto; max-width: 320px; }
 .gateFoot p { margin: 0; }
+
+.pendingActions { display: flex; gap: 10px; margin-top: 14px; }
+.pendingActions .btn { width: auto; margin: 0; flex: 0 1 auto; }
