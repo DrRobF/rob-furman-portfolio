@@ -600,6 +600,10 @@
 .visitDate { font-size: 16px; font-weight: 650; }
 .visitScore { margin-left: auto; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .visitWho { font-size: 14px; color: var(--btf-dim); margin: 0 0 13px; }
+.splitLede {
+  font-size: 16.5px; line-height: 1.45; color: var(--btf-ink);
+  font-weight: 600; margin: 0 0 14px; max-width: 54ch;
+}
 
 /* ---- submit status ----
    Sits ABOVE the sticky total bar. Anything below that bar is off-screen on a
