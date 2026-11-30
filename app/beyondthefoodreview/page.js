@@ -19,6 +19,24 @@ export const metadata = pageMeta({
 // else has it. Leave it null and the drawn shaker carries the hero instead.
 const HERO_PHOTO = '/images/btf/hero.jpg';
 
+// Photos shown at the top of a category tile. A category with no entry here
+// just shows its icon, so add one whenever a good shot turns up.
+const CATEGORY_PHOTO = {
+  shaker: ['/images/btf/cat-shaker.jpg', 'Salt scattered on a blue placemat after one tip of the shaker'],
+  table_condition: ['/images/btf/cat-table.jpg', 'A glossy wood tabletop catching the light'],
+  napkin: ['/images/btf/cat-napkin.jpg', 'A napkin dispenser beside the ketchup and sugar caddy'],
+  water: ['/images/btf/cat-water.jpg', 'A water glass drunk down to the dregs with nobody coming to refill it'],
+  menu: ['/images/btf/cat-menu.jpg', 'A laminated menu with glare across it'],
+};
+
+// Field evidence: shots that do not belong to one category but earn their spot.
+const EVIDENCE = [
+  ['/images/btf/ex-uv.jpg', 'Grains on a scratched tabletop, caught in blue light', 'Exhibit B'],
+  ['/images/btf/ex-plate.jpg', 'A chipped corner on a white plate. The rice is not the story.', 'Exhibit C'],
+  ['/images/btf/ex-creamers.jpg', 'A condiment caddy and a bowl of creamers, ready or not', 'Exhibit D'],
+  ['/images/btf/ex-window.jpg', 'One shaker, one view of the tarmac', 'Exhibit E'],
+];
+
 const SCALE = [
   [10, '9 – 10', 'Somebody is genuinely paying attention.'],
   [8, '7 – 8', 'Well run. A small thing slipped.'],
@@ -158,12 +176,29 @@ export default async function BeyondTheFoodReviewPage() {
           </>
         )}
 
+        <h2 className={s.h2}>Field evidence</h2>
+        <div className={s.evidence}>
+          {EVIDENCE.map(([src, caption, tag]) => (
+            <figure className={s.exhibit} key={src}>
+              <div className={s.exhibitPhoto} style={{ backgroundImage: `url(${src})` }} role="img" aria-label={caption} />
+              <figcaption className={s.exhibitCap}>
+                <span className={s.exhibitTag}>{tag}</span>
+                {caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
         <h2 className={s.h2}>What gets scored</h2>
         <div className={s.cats}>
           {CATEGORIES.map((c, i) => {
             const Art = CATEGORY_ART[c.key];
+            const photo = CATEGORY_PHOTO[c.key];
             return (
               <div className={s.cat} key={c.key}>
+                {photo ? (
+                  <div className={s.catPhoto} style={{ backgroundImage: `url(${photo[0]})` }} role="img" aria-label={photo[1]} />
+                ) : null}
                 <span className={s.catIcon}>{Art ? <Art width="24" height="24" /> : null}</span>
                 <span className={s.catNum}>{String(i + 1).padStart(2, '0')}</span>
                 <p className={s.catName}>{c.label}</p>
