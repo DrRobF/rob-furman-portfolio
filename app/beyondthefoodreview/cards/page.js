@@ -6,7 +6,7 @@ import {
   GATE_COOKIE, HOST_COOKIE, fetchRestaurantNames, fetchPending, fetchBoardEntries,
   gateToken, hostToken,
 } from '../../../lib/btf';
-import { Gate } from './Gate';
+import { Gate, SignOut } from './Gate';
 import { CardSwitch } from './CardSwitch';
 
 export const dynamic = 'force-dynamic';
@@ -60,6 +60,10 @@ export default async function CardsPage() {
             </p>
             <div style={{ marginTop: 28 }}>
               <CardSwitch known={known} isHost={isHost} pending={pending} entries={entries} />
+            </div>
+            <div className={s.gateFoot}>
+              {isHost ? null : <Gate variant="host" />}
+              <SignOut />
             </div>
           </>
         ) : (
