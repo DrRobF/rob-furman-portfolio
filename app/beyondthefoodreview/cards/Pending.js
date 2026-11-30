@@ -12,22 +12,18 @@ export function Pending({ cards = [], entries = [] }) {
   const [rows, setRows] = useState(cards);
   const [picked, setPicked] = useState({});
   const [busy, setBusy] = useState(null);
+  const [confirming, setConfirming] = useState(null);
   const [err, setErr] = useState('');
   const router = useRouter();
 
-  async function approve(card) {
+  async function send(card, payload, failure) {
     setErr('');
     setBusy(card.id);
-    const choice = picked[card.id] ?? '';
-    const target = choice === '' ? null : entries[Number(choice)];
     try {
       const res = await fetch('/api/btf/approve', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: card.id,
-          ...(target ? { restaurant: target.restaurant, city: target.city } : {}),
-        }),
+        body: JSON.stringify({ id: card.id, ...payload }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
@@ -35,13 +31,34 @@ export function Pending({ cards = [], entries = [] }) {
         // The board, the tab count and the approval targets all just changed.
         router.refresh();
       } else {
-        setErr(data.error || 'Could not approve that one.');
+        setErr(data.error || failure);
       }
     } catch {
       setErr('Could not reach the server.');
     } finally {
       setBusy(null);
     }
+  }
+
+  function approve(card) {
+    const choice = picked[card.id] ?? '';
+    const target = choice === '' ? null : entries[Number(choice)];
+    return send(
+      card,
+      target ? { restaurant: target.restaurant, city: target.city } : {},
+      'Could not approve that one.'
+    );
+  }
+
+  // Two taps, because this is the one button on the page that takes a card
+  // away. It is a flag, not a delete, so a mis-tap is recoverable.
+  function remove(card) {
+    if (confirming !== card.id) {
+      setConfirming(card.id);
+      return undefined;
+    }
+    setConfirming(null);
+    return send(card, { action: 'remove' }, 'Could not remove that one.');
   }
 
   if (rows.length === 0) {
@@ -94,15 +111,32 @@ export function Pending({ cards = [], entries = [] }) {
               : 'Posts as typed, as a restaurant of its own.'}
           </p>
 
-          <button
-            type="button"
-            className={s.btn}
-            style={{ marginTop: 12 }}
-            disabled={busy === card.id}
-            onClick={() => approve(card)}
-          >
-            {busy === card.id ? 'Approving…' : 'Approve'}
-          </button>
+          <div className={s.pendingActions}>
+            <button
+              type="button"
+              className={s.btn}
+              disabled={busy === card.id}
+              onClick={() => approve(card)}
+            >
+              {busy === card.id ? 'Working…' : 'Approve'}
+            </button>
+            <button
+              type="button"
+              className={`${s.btn} ${s.btnGhost}`}
+              disabled={busy === card.id}
+              onClick={() => remove(card)}
+            >
+              {confirming === card.id ? 'Tap again to remove' : 'Remove'}
+            </button>
+          </div>
+          {confirming === card.id ? (
+            <p className={s.matchHint}>
+              It comes off the queue and the board. Nothing is destroyed — ask Claude and it comes back.{' '}
+              <button type="button" className={s.suggestBtn} onClick={() => setConfirming(null)}>
+                Cancel
+              </button>
+            </p>
+          ) : null}
         </div>
       ))}
     </div>

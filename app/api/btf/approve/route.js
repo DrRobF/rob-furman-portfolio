@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers';
 import {
-  GATE_COOKIE, HOST_COOKIE, gateToken, hostToken, approveScore,
+  GATE_COOKIE, HOST_COOKIE, gateToken, hostToken, approveScore, dismissScore,
 } from '../../../../lib/btf';
 import { tidyCity } from '../../../../lib/city';
 
@@ -27,6 +27,18 @@ export async function POST(request) {
   const id = String(body.id || '').trim();
   if (!/^[0-9a-f-]{36}$/i.test(id)) {
     return Response.json({ ok: false, error: 'Which card?' }, { status: 400 });
+  }
+
+  // Removal sets a flag; the row stays on disk.
+  if (body.action === 'remove') {
+    try {
+      const row = await dismissScore(id);
+      if (!row) return Response.json({ ok: false, error: 'Card not found.' }, { status: 404 });
+      return Response.json({ ok: true, row, removed: true });
+    } catch (err) {
+      console.error('[btf] remove failed', err);
+      return Response.json({ ok: false, error: 'Could not remove. Try again.' }, { status: 500 });
+    }
   }
 
   // No target means "approve it as it stands" — the solo review.
