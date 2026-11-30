@@ -46,6 +46,20 @@ function groupIntoVisits(cards) {
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
+// The one line that makes the table worth reading: the category they argued
+// about most, named before anyone has to scan ten rows to find it.
+function splitLede(cards) {
+  let top = null;
+  for (const cat of CATEGORIES) {
+    const vals = cards.map((c) => c[cat.key] || 0);
+    const gap = Math.max(...vals) - Math.min(...vals);
+    if (!top || gap > top.gap) top = { gap, cat, vals };
+  }
+  if (!top || top.gap === 0) return 'Same score in all ten categories. No argument to settle.';
+  const detail = cards.map((c, i) => `${who(c)} ${top.vals[i]}`).join(', ');
+  return `They split hardest on ${top.cat.label} \u2014 ${detail}.`;
+}
+
 function VisitComparison({ cards }) {
   return (
     <div className={s.splitTable}>
@@ -84,7 +98,7 @@ function pickQuote(visits) {
       .filter((c) => c.notes && c.notes.trim().length > 12)
       .sort((a, b) => b.notes.trim().length - a.notes.trim().length);
     if (withNotes.length) {
-      return { text: withNotes[0].notes.trim(), who: who(withNotes[0]), date: v.date };
+      return { id: withNotes[0].id, text: withNotes[0].notes.trim(), who: who(withNotes[0]), date: v.date };
     }
   }
   return null;
@@ -110,6 +124,12 @@ export default async function RestaurantPage({ params }) {
   const best = [...catAvgs].sort((a, b) => b.n - a.n)[0];
   const worst = [...catAvgs].sort((a, b) => a.n - b.n)[0];
   const spread = best.n > worst.n;
+
+  // Everything the old card list repeated now lives at the top of the page. What
+  // is left is the disagreement and any note the pull quote did not already use.
+  const extraNotes = cards.filter((c) => c.notes && c.id !== (quote && quote.id));
+  const anySplit = visits.some((v) => v.cards.length > 1);
+  const showCards = anySplit || extraNotes.length > 0 || visits.length > 1;
 
   return (
     <div className={s.wrap}>
@@ -199,26 +219,46 @@ export default async function RestaurantPage({ params }) {
           </>
         ) : null}
 
-        <h2 className={s.h2}>{visits.length > 1 ? 'Every visit' : 'The cards'}</h2>
-        {visits.map((v) => (
-          <div className={s.visit} key={v.date}>
-            <div className={s.visitHead}>
-              <span className={s.visitDate}>{fmtDate(v.date)}</span>
-              <span className={s.visitScore}>
-                {v.score}<span className={s.scoreOut}>/{MAX_TOTAL}</span>
-              </span>
-            </div>
-            <p className={s.visitWho}>
-              {v.cards.map((c) => `${who(c)} ${c.total}`).join('  ·  ')}
-            </p>
-            {v.cards.length > 1 ? <VisitComparison cards={v.cards} /> : null}
-            {v.cards.filter((c) => c.notes).map((c) => (
-              <p className={s.note} key={c.id}>
-                <strong>{who(c)}:</strong> {c.notes}
-              </p>
+        {showCards ? (
+          <>
+            <h2 className={s.h2}>
+              {visits.length > 1 ? 'Every visit' : anySplit ? 'Where they disagreed' : 'From the card'}
+            </h2>
+            {visits.map((v) => (
+              <div className={s.visit} key={v.date}>
+                {/* The date and the score only earn their space once there is a
+                    second visit to tell this one apart from. */}
+                {visits.length > 1 ? (
+                  <div className={s.visitHead}>
+                    <span className={s.visitDate}>{fmtDate(v.date)}</span>
+                    <span className={s.visitScore}>
+                      {v.score}<span className={s.scoreOut}>/{MAX_TOTAL}</span>
+                    </span>
+                  </div>
+                ) : null}
+
+                {v.cards.length > 1 ? (
+                  <>
+                    <p className={s.splitLede}>{splitLede(v.cards)}</p>
+                    <VisitComparison cards={v.cards} />
+                  </>
+                ) : visits.length > 1 ? (
+                  <p className={s.visitWho}>
+                    {v.cards.map((c) => `${who(c)} ${c.total}`).join('  ·  ')}
+                  </p>
+                ) : null}
+
+                {v.cards
+                  .filter((c) => c.notes && c.id !== (quote && quote.id))
+                  .map((c) => (
+                    <p className={s.note} key={c.id}>
+                      <strong>{who(c)}:</strong> {c.notes}
+                    </p>
+                  ))}
+              </div>
             ))}
-          </div>
-        ))}
+          </>
+        ) : null}
       </div>
     </div>
   );
