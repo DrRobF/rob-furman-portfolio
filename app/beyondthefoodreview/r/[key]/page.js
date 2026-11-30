@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import s from '../../btf.module.css';
 import { pageMeta } from '../../../lib/seo';
-import { CATEGORIES, MAX_TOTAL, bandFor, fetchRestaurant } from '../../../../lib/btf';
+import { CATEGORIES, MAX_TOTAL, bandFor, kickerFor, fetchRestaurant } from '../../../../lib/btf';
 
 export const dynamic = 'force-dynamic';
 
@@ -76,6 +76,20 @@ function VisitComparison({ cards }) {
   );
 }
 
+// The note that earns the pull quote: newest visit first, and within a visit the
+// one with the most to say. A one-word note reads as filler blown up to 22px.
+function pickQuote(visits) {
+  for (const v of visits) {
+    const withNotes = v.cards
+      .filter((c) => c.notes && c.notes.trim().length > 12)
+      .sort((a, b) => b.notes.trim().length - a.notes.trim().length);
+    if (withNotes.length) {
+      return { text: withNotes[0].notes.trim(), who: who(withNotes[0]), date: v.date };
+    }
+  }
+  return null;
+}
+
 export default async function RestaurantPage({ params }) {
   let cards = [];
   try {
@@ -89,13 +103,22 @@ export default async function RestaurantPage({ params }) {
   const visits = groupIntoVisits(cards);
   const standing = avg(visits.map((v) => v.score));
   const latest = visits[0];
+  const quote = pickQuote(visits);
+
+  // Averaged once so the ten-line grid and the two callout chips cannot disagree.
+  const catAvgs = CATEGORIES.map((c) => ({ ...c, n: avg(cards.map((card) => card[c.key] || 0)) }));
+  const best = [...catAvgs].sort((a, b) => b.n - a.n)[0];
+  const worst = [...catAvgs].sort((a, b) => a.n - b.n)[0];
+  const spread = best.n > worst.n;
 
   return (
     <div className={s.wrap}>
       <div className={s.inner}>
         <Link href="/beyondthefoodreview" className={s.backLink}>← Leaderboard</Link>
 
-        {/* Framed so one phone screenshot of this block is a usable video graphic. */}
+        {/* Card on the left stays 460px so one phone screenshot is still a usable
+            video graphic. The verdict panel fills the space beside it on desktop. */}
+        <div className={s.shotRow}>
         <div className={s.shot}>
           <p className={s.shotSeries}>Beyond the Food Review</p>
           <h1 className={s.shotName}>{name}</h1>
@@ -108,8 +131,8 @@ export default async function RestaurantPage({ params }) {
           </div>
 
           <div className={s.shotGrid}>
-            {CATEGORIES.map((c) => {
-              const n = avg(cards.map((card) => card[c.key] || 0));
+            {catAvgs.map((c) => {
+              const n = c.n;
               return (
                 <div className={s.shotLine} key={c.key}>
                   <span className={s.shotCat}>{c.label}</span>
@@ -131,6 +154,32 @@ export default async function RestaurantPage({ params }) {
                   cards.map((c) => `${who(c)} ${c.total}`).join(' · ')}`}
           </p>
           <p className={s.shotUrl}>drrobfurman.com/beyondthefoodreview</p>
+        </div>
+
+        <aside className={s.verdict}>
+          <p className={s.verdictEyebrow}>The verdict</p>
+          <p className={s.verdictWord}>{bandFor(standing)}</p>
+          <p className={s.verdictKicker}>{kickerFor(standing)}</p>
+
+          {quote ? (
+            <blockquote className={s.verdictQuote}>
+              <p className={s.verdictQuoteText}>{quote.text}</p>
+              <footer className={s.verdictCite}>
+                {quote.who} &middot; {fmtDate(quote.date)}
+              </footer>
+            </blockquote>
+          ) : null}
+
+          {spread ? (
+            <div className={s.verdictChips}>
+              <span className={s.chipGood}>
+                {best.n === 10 ? 'Perfect' : 'Strongest'} &middot; {best.label}
+                {best.n === 10 ? null : ` (${best.n})`}
+              </span>
+              <span className={s.chipBad}>Cost them &middot; {worst.label} ({worst.n})</span>
+            </div>
+          ) : null}
+        </aside>
         </div>
 
         {visits.length > 1 ? (

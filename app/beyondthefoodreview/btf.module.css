@@ -509,6 +509,61 @@
 .shotFoot { font-size: 12.5px; color: var(--btf-dim); margin: 0 0 4px; line-height: 1.5; }
 .shotUrl { font-size: 11px; letter-spacing: .1em; color: var(--btf-dim); margin: 0; text-transform: uppercase; }
 
+/* ---- the verdict, beside the screenshot card ---- */
+.shotRow {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) 1fr;
+  gap: 34px;
+  align-items: start;
+  margin-bottom: 34px;
+}
+.verdict { padding-top: 6px; }
+.verdictEyebrow {
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--btf-accent); font-weight: 700; margin: 0 0 10px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--btf-sun);
+}
+.verdictWord {
+  font-size: clamp(42px, 6vw, 66px);
+  line-height: .95;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  color: var(--btf-ink);
+  margin: 14px 0 0;
+}
+.verdictKicker {
+  font-size: 17px; line-height: 1.45; color: var(--btf-dim);
+  margin: 12px 0 0; max-width: 34ch;
+}
+.verdictQuote {
+  position: relative;
+  margin: 26px 0 0;
+  padding: 2px 0 0 26px;
+  border-left: 3px solid var(--btf-sun);
+}
+.verdictQuoteText {
+  font-size: 19px; line-height: 1.45; color: var(--btf-ink); margin: 0;
+  max-width: 36ch;
+}
+.verdictQuoteText::before { content: '\201C'; }
+.verdictQuoteText::after { content: '\201D'; }
+.verdictCite {
+  display: block; margin-top: 9px; font-size: 13px; font-weight: 650;
+  color: var(--btf-dim); font-style: normal;
+}
+.verdictChips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+.chipGood, .chipBad {
+  font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 6px 13px;
+}
+.chipGood { background: var(--btf-sun); color: #3d2a00; border: 1px solid transparent; }
+.chipBad { background: #fff; color: var(--btf-accent2); border: 1px solid var(--btf-accent2); }
+
+@media (max-width: 900px) {
+  .shotRow { grid-template-columns: 1fr; gap: 26px; }
+  .verdict { padding-top: 0; }
+  .verdictKicker, .verdictQuoteText { max-width: none; }
+}
+
 /* ---- two scouts, side by side ---- */
 .splitTable { border: 1px solid var(--btf-line); border-radius: 14px; overflow: hidden; background: var(--btf-panel); }
 .splitHead, .splitRow { display: grid; grid-template-columns: 1fr repeat(auto-fit, minmax(44px, 56px)); gap: 8px; padding: 11px 15px; align-items: center; }
