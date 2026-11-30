@@ -121,12 +121,13 @@
   border: 1px solid var(--btf-line);
   border-radius: 14px;
   padding: 14px 16px;
-  background: rgba(27, 32, 39, 0.72);
-  backdrop-filter: blur(3px);
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(22, 35, 61, 0.06);
 }
 .statFig {
   display: block;
-  font-size: 30px;
+  color: var(--btf-ink);
+  font-size: 32px;
   font-weight: 800;
   letter-spacing: -.02em;
   font-variant-numeric: tabular-nums;
@@ -423,7 +424,7 @@
 .pipUnder { background: var(--btf-sun); border-color: var(--btf-sun); color: #3d2a00; }
 .totalBar {
   position: sticky; bottom: 0; margin-top: 18px; display: flex; align-items: center; gap: 14px;
-  background: rgba(20, 24, 30, .96); border-top: 1px solid var(--btf-line);
+  background: rgba(255, 250, 241, .97); border-top: 1px solid var(--btf-line);
   padding: 14px 4px; backdrop-filter: blur(8px);
 }
 .totalBig { font-size: 26px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
