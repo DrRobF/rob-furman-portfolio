@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import s from '../btf.module.css';
 import { tidyCity } from '../../../lib/city';
+import { bandFor } from '../../../lib/btf-shared';
 
 const CATEGORIES = [
   { key: 'shaker', label: 'The Shaker Test', hint: 'Flow, crust, ground pepper or dust. Shake onto a dark napkin.' },
@@ -57,13 +58,11 @@ function nearMatch(typed, known) {
   return hits.length === 1 ? hits[0] : null;
 }
 
+// Reads from bandFor so a scout never sees one verdict while filling the card
+// and a different one on the restaurant page afterwards.
 function band(total, count) {
   if (count < CATEGORIES.length) return `${CATEGORIES.length - count} to go`;
-  if (total >= 90) return 'Immaculate — rare air';
-  if (total >= 70) return 'Solid. They care.';
-  if (total >= 50) return 'Mixed bag — usable video';
-  if (total >= 30) return 'Rough. Good content.';
-  return 'Call the health department';
+  return bandFor(total);
 }
 
 export function Card({ known = [] }) {
