@@ -227,7 +227,12 @@ export function Card({ known = [] }) {
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         clearDraft();
-        setState({ kind: 'ok', msg: `Posted — ${restaurant.trim()} scored ${total}/${MAX}.` });
+        setState({
+          kind: 'ok',
+          msg: data.queued
+            ? `Sent to Rob — ${restaurant.trim()} scored ${total}/${MAX}. It goes on the board once he approves it.`
+            : `Posted — ${restaurant.trim()} scored ${total}/${MAX}.`,
+        });
         setTimeout(reset, 2600);
       } else if (res.status === 401) {
         // The card is safe on the device; re-enter the code and post again.

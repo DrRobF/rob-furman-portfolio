@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import s from '../btf.module.css';
 import { Card } from './Card';
+import { Pending } from './Pending';
 
 const SHOTS = [
   ['Outside — video, before you walk in', [
@@ -27,7 +28,7 @@ const SHOTS = [
   ]],
 ];
 
-export function CardSwitch({ known = [] }) {
+export function CardSwitch({ known = [], isHost = false, pending = [], entries = [] }) {
   const [tab, setTab] = useState('card');
 
   return (
@@ -39,9 +40,20 @@ export function CardSwitch({ known = [] }) {
         <button type="button" className={`${s.tab} ${tab === 'shots' ? s.tabOn : ''}`} onClick={() => setTab('shots')}>
           Shot list
         </button>
+        {isHost ? (
+          <button
+            type="button"
+            className={`${s.tab} ${tab === 'pending' ? s.tabOn : ''}`}
+            onClick={() => setTab('pending')}
+          >
+            Waiting{pending.length ? ` (${pending.length})` : ''}
+          </button>
+        ) : null}
       </div>
 
       {tab === 'card' ? <Card known={known} /> : null}
+
+      {tab === 'pending' && isHost ? <Pending cards={pending} entries={entries} /> : null}
 
       {tab === 'shots' ? (
         <div>
