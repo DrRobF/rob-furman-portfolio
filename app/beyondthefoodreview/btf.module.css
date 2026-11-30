@@ -27,7 +27,7 @@
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 76px 0 54px;
+  padding: 92px 0 62px;
   border-bottom: 1px solid var(--btf-line);
   margin-bottom: 8px;
 }
@@ -44,13 +44,24 @@
   position: absolute;
   inset: 0;
   background-size: cover;
-  background-position: center;
-  opacity: 0.2;
+  background-position: 62% center;
+  opacity: 0.62;
   pointer-events: none;
-  /* keeps the headline readable over any photo */
-  mask-image: linear-gradient(100deg, transparent 8%, #000 62%);
-  -webkit-mask-image: linear-gradient(100deg, transparent 8%, #000 62%);
+  /* The headline sits on the left, so the photo is faded out from that side.
+     A dark photo can carry more opacity than a bright one before the type
+     starts to struggle; swap the picture and this is the number to retune. */
+  mask-image: linear-gradient(96deg, transparent 0%, rgba(0, 0, 0, 0.35) 26%, #000 64%);
+  -webkit-mask-image: linear-gradient(96deg, transparent 0%, rgba(0, 0, 0, 0.35) 26%, #000 64%);
 }
+/* A floor of contrast under the type, whatever the photo is doing. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(92deg, #0f1216 16%, rgba(15, 18, 22, 0.72) 42%, transparent 76%);
+}
+.hero > .inner { position: relative; z-index: 1; }
 
 .heroArt {
   position: absolute;
@@ -315,7 +326,8 @@
 .ctaBtn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(240, 180, 41, 0.22); }
 
 @media (max-width: 560px) {
-  .hero { padding: 54px 0 40px; }
+  .hero { padding: 56px 0 42px; }
+  .heroPhoto { background-position: 68% center; opacity: 0.5; }
   .heroArt { width: 186px; height: 244px; right: -46px; top: 8px; opacity: 0.1; }
   .champ { grid-template-columns: 1fr; padding: 22px 20px; }
   .champScore { text-align: left; padding-top: 14px; }
