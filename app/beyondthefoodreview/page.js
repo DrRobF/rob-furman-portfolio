@@ -70,31 +70,40 @@ export default async function BeyondTheFoodReviewPage() {
   return (
     <div className={s.wrap}>
       <section className={s.hero}>
-        {HERO_PHOTO ? (
-          <div className={s.heroPhoto} style={{ backgroundImage: `url(${HERO_PHOTO})` }} aria-hidden="true" />
-        ) : (
-          <HeroShaker className={s.heroArt} />
-        )}
         <div className={s.inner}>
-          <p className={s.eyebrow}>Beyond the Food Review</p>
-          <h1 className={s.h1}>
-            Nobody reviews<br />the salt shaker.
-          </h1>
-          <p className={s.lede}>
-            Everybody reviews the food. This series reviews everything else: whether the shaker pours,
-            whether the table was wiped, how long you sat before a human said hello.{' '}
-            <strong>Ten categories, ten points each, one hundred possible.</strong> No opinions about
-            anybody&apos;s cooking — just whether the place is paying attention.
-          </p>
+          <div className={s.heroGrid}>
+            <div>
+              <p className={s.eyebrow}>Beyond the Food Review</p>
+              <h1 className={s.h1}>
+                Nobody reviews<br />the salt shaker.
+              </h1>
+              <p className={s.lede}>
+                Everybody reviews the food. We review everything else: whether the shaker pours,
+                whether the table was wiped, how long you sat before a human said hello.{' '}
+                <strong>Ten categories, ten points each, one hundred possible.</strong> Nothing about
+                anybody&apos;s cooking — just whether the place is paying attention.
+              </p>
 
-          {groups.length > 0 ? (
-            <div className={s.stats}>
-              <Stat figure={groups.length} label={groups.length === 1 ? 'Restaurant scored' : 'Restaurants scored'} />
-              <Stat figure={cardCount} label={cardCount === 1 ? 'Card filed' : 'Cards filed'} />
-              <Stat figure={`${champion.average}`} label="Highest score" />
-              {cityCount > 1 ? <Stat figure={cityCount} label="Cities" /> : null}
+              {groups.length > 0 ? (
+                <div className={s.stats}>
+                  <Stat figure={groups.length} label={groups.length === 1 ? 'Restaurant scored' : 'Restaurants scored'} />
+                  <Stat figure={cardCount} label={cardCount === 1 ? 'Card filed' : 'Cards filed'} />
+                  <Stat figure={`${champion.average}`} label="Top score" />
+                  {cityCount > 1 ? <Stat figure={cityCount} label="Cities" /> : null}
+                </div>
+              ) : null}
             </div>
-          ) : null}
+
+            {HERO_PHOTO ? (
+              <div className={s.heroPhotoWrap}>
+                <div className={s.heroPhoto} style={{ backgroundImage: `url(${HERO_PHOTO})` }} role="img"
+                  aria-label="A salt shaker held up to the light in a blue-lit bar." />
+                <span className={s.heroStamp}>Exhibit A</span>
+              </div>
+            ) : (
+              <HeroShaker className={s.heroArt} />
+            )}
+          </div>
         </div>
       </section>
 
