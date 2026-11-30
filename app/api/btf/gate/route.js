@@ -1,4 +1,6 @@
-import { checkPasscode, gateToken, GATE_COOKIE } from '../../../../lib/btf';
+import {
+  checkPasscode, checkHostPasscode, gateToken, hostToken, GATE_COOKIE, HOST_COOKIE,
+} from '../../../../lib/btf';
 
 export async function POST(request) {
   let passcode = '';
@@ -12,17 +14,26 @@ export async function POST(request) {
     return Response.json({ ok: false, error: 'Wrong code.' }, { status: 401 });
   }
 
-  const token = gateToken();
-  const res = Response.json({ ok: true });
+  const MAX_AGE = 60 * 60 * 24 * 120;
+  const isHost = checkHostPasscode(passcode);
+  const res = Response.json({ ok: true, host: isHost });
   res.headers.append(
     'Set-Cookie',
-    `${GATE_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=${60 * 60 * 24 * 120}`
+    `${GATE_COOKIE}=${gateToken()}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=${MAX_AGE}`
   );
+  if (isHost) {
+    res.headers.append(
+      'Set-Cookie',
+      `${HOST_COOKIE}=${hostToken()}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=${MAX_AGE}`
+    );
+  }
   return res;
 }
 
 export async function DELETE() {
   const res = Response.json({ ok: true });
-  res.headers.append('Set-Cookie', `${GATE_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=0`);
+  for (const name of [GATE_COOKIE, HOST_COOKIE]) {
+    res.headers.append('Set-Cookie', `${name}=; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=0`);
+  }
   return res;
 }

@@ -2,7 +2,10 @@ import { cookies } from 'next/headers';
 import Link from 'next/link';
 import s from '../btf.module.css';
 import { pageMeta } from '../../lib/seo';
-import { GATE_COOKIE, fetchRestaurantNames, gateToken } from '../../../lib/btf';
+import {
+  GATE_COOKIE, HOST_COOKIE, fetchRestaurantNames, fetchPending, fetchBoardEntries,
+  gateToken, hostToken,
+} from '../../../lib/btf';
 import { Gate } from './Gate';
 import { CardSwitch } from './CardSwitch';
 
@@ -17,14 +20,26 @@ export const metadata = pageMeta({
 
 export default async function CardsPage() {
   const token = gateToken();
-  const authed = Boolean(token) && cookies().get(GATE_COOKIE)?.value === token;
+  const host = hostToken();
+  const jar = cookies();
+  const authed = Boolean(token) && jar.get(GATE_COOKIE)?.value === token;
+  const isHost = authed && Boolean(host) && jar.get(HOST_COOKIE)?.value === host;
 
   let known = [];
+  let pending = [];
+  let entries = [];
   if (authed) {
     try {
       known = await fetchRestaurantNames();
     } catch {
       /* suggestions are a convenience, not a requirement */
+    }
+  }
+  if (isHost) {
+    try {
+      [pending, entries] = await Promise.all([fetchPending(), fetchBoardEntries()]);
+    } catch {
+      /* an empty queue is better than a broken page */
     }
   }
 
@@ -38,11 +53,13 @@ export default async function CardsPage() {
           <>
             <p className={s.lede}>
               Ten categories, ten points each. Put your name in &ldquo;Scored by&rdquo; so the card is credited
-              to you — it is remembered on this phone after the first time. Post it when you are done and it
-              lands on the public leaderboard straight away.
+              to you — it is remembered on this phone after the first time.{' '}
+              {isHost
+                ? 'Your cards go on the board as soon as you post them.'
+                : 'Post it when you are done and it goes to Rob, who puts it on the board.'}
             </p>
             <div style={{ marginTop: 28 }}>
-              <CardSwitch known={known} />
+              <CardSwitch known={known} isHost={isHost} pending={pending} entries={entries} />
             </div>
           </>
         ) : (
