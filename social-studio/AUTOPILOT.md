@@ -34,7 +34,7 @@ Rob approved this in his "Social media analysis and content plan" conversation. 
    ~5K TikTok views; 2 AM alarm 61K LinkedIn impressions). Tool promo videos sit at 50-130 views. Lead with a real story
    or real dilemma most days and tie the tool/product to it; never lead with the product. Stories must be Rob's own words:
    ask him for one when the story bank is empty instead of filling the week with quote cards.
-4. **Write, Record, Release in music and AI posts (Rob, 2026-11-26).** Every music-related or AI-related post mentions
+4. **Write, Record, Release in music posts only (Rob, 2026-11-26; narrowed 2026-11-30: NOT AI-only posts).** Every music-related post mentions
    Rob's course Write, Record, Release (16-week middle school songwriting course, $79, page
    drrobfurman.com/resources/write-record-release; link the site page, not Gumroad). Caption names it; link goes in the first comment.
 5. **Links never go in the post body.** The link goes in the first comment, with utm_source/utm_campaign.
