@@ -95,6 +95,17 @@ function paint(ctx,{t,duration,images,portrait,title,kind,d,category,script,show
     else if(kind==='explainer')label(ctx,category.blurb,48,480,42,white,650,600,5);
     else label(ctx,'Ten categories. One hundred possible points.',48,500,44,white,700,600,4);
   }
+  if(images.length&&d&&kind==='versus'&&d.cards.length>1){
+    ctx.fillStyle=navy;ctx.fillRect(0,740,W,230);
+    label(ctx,d.gap.label,48,790,30,gold,800);
+    d.gap.values.slice(0,3).forEach((v,i)=>label(ctx,v.name+'   '+v.score+'/10',48,845+i*44,33,white,750,590,1));
+  }
+  if(images.length&&d&&kind==='spotlight'){
+    const c=d.cats.find(c=>c.key===category.key);
+    ctx.fillStyle=navy;ctx.fillRect(0,795,W,175);
+    label(ctx,c.label,48,850,32,white,750);
+    label(ctx,c.score+'/10',48,932,66,gold,850);
+  }
   if(showText&&script.trim()&&!verdict){
     const words=script.trim().split(/\s+/), n=Math.ceil(words.length/7), idx=Math.min(n-1,Math.floor(t/Math.max(.1,duration-end)*n));
     ctx.fillStyle=navy;ctx.fillRect(0,970,W,210);
