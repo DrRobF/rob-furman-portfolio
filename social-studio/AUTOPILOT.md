@@ -16,6 +16,13 @@ Goal: become the education influencer everyone wants to hear from, and drive edu
 5. At the end of a run, copy the updated `used_topics.md`, new `weekN_*.py`/`weekN_posts.json`/`weekN_ids.json`
    back into `social-studio/` and commit them to main along with the media, so next week's run sees them.
 
+## STANDING APPROVAL (Rob, 2026-11-30) - overrides every "draft" / "wait for go" rule below
+Rob: "from now on you will always post everything and assume its a go unless i say otherwise."
+- Create every post scheduled live (draft: false). Never leave a week sitting as drafts.
+- Each run, also sweep Metricool for leftover drafts and schedule them; anything whose time has passed gets moved to an open future slot (never wasted).
+- Still send the review page after scheduling so Rob can pull or change anything.
+- Lesson: weeks of 2026-11-23 and 2026-11-30 sat as drafts and nothing posted Nov 23-30. On 2026-11-30 all 58 were scheduled live (Nov 23 week re-slotted into Dec 1-14 open slots).
+
 ## Current content approach (approved by Rob; overrides anything below that conflicts) — updated 2026-11-10
 Rob approved this in his "Social media analysis and content plan" conversation. Every run follows it:
 1. **Facebook: free cross-post only (Rob, 2026-11-10).** Rob first dropped Facebook, then chose to keep it on as a
