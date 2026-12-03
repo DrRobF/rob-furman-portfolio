@@ -244,6 +244,7 @@ Numbers behind the strategy (Sep 10 - Oct 16 2026):
   Only three lessons so far; use a 3-lesson carousel or ask Rob for two more. Tribe: principals' kids / teachers' kids (#principalskid #teacherskid #schoolleaders).
 - Band-director travels (Rob's words, 2026-11-26), USED Tue 2026-12-08: performed under the Eiffel Tower, behind the Berlin Wall, in Lucerne; at the houses of Shakespeare and Mozart; traveled over the Saint Bernard Pass ("which has since closed": unclear, ask before using); "Join band!" He was the band director on these trips.
 - Still to ask: guitar/songwriting story; TEDx story; parent-quote question; Friday plan after WWYD 08 (re-run best performers or new scenarios).
+- 2026-12-03 run (week of 2026-12-14): Friday was a WWYD recap (8 takeaways) because no unused scenario is left (02 and 09 are never-use). Asked Rob again for the Friday plan. Interview book stories remain the best renewable source (see used_topics.md for the open list).
 
 ## Analytics snapshot 2026-10-20 (Oct 12-20)
 - TikTok views: band-director carousel 4,140 (341 likes, 33 shares); urban-student sim video 889; what-would-you-do video 829; grades carousel 711; reluctant-readers carousel 469; drum carousel 406. Promo/story VIDEOS mostly 98-127 (factory 98, elevator 119, WRDR 127, fiction 124). Carousels beat animated videos ~10x.

@@ -169,3 +169,17 @@ DSC_0071/0121/1281 (include other adults; crop to Rob only if used), IMG_7843.JP
 - 2026-11-26 update (Rob live): Tue 12-08 17:52 TT/IG/FB is now Rob's band-director travel story (his words: performed under the Eiffel Tower, behind the Berlin Wall, in Lucerne; at the houses of Shakespeare and Mozart; traveled over the Saint Bernard Pass; "Join band!"). USED. CTA Write, Record, Release course (Rob asked). Rob mentioned the St. Bernard route "has since closed"; left out (unclear). Smartboard carousel moved to Wed 12-09 10:00 (new draft). Tue Threads/Bluesky now the band story. 29 drafts.
 - 2026-11-26: Rob said GO. All 29 posts for Dec 7-13 scheduled live (draft:false). Standing rule added to AUTOPILOT.md: Write, Record, Release in every music/AI post.
 - 2026-11-30: Rob gave STANDING APPROVAL (always schedule live). Nov 23 week (30) re-slotted Dec 1-14 and Nov 30 week (28) scheduled live; see release_2026-11-30.json. LinkedIn Sat/Sun Dec 5,6,12,13 and Mon Dec 14 12:30 are taken.
+
+## Week of 2026-12-14 (files: week11_*; icons13.py). Built 2026-12-03, 27 posts SCHEDULED LIVE (standing approval), see week11_ids.json.
+- Mon 10:00 carousel: Interview Files #4, the over-prepared tech setup (15 of 20 minutes setting up). USED. Still open from the book: perfume, candidate who researched Rob ("I know you're into technology"; soccer team), reflection email with a better answer, Disney recruiter on volunteering, dad's "let it go" advice, "Do you have PD?" question, 1,000 resumes / million-dollar investment.
+- Mon video: "Instead of the textbook, find current resources on the internet. You will find you have wings." -> VIC lesson planner
+- Tue carousel: Rob's own SMART answer to "Why should we hire you?" (from the interview book). USED (also LinkedIn Thu). CTA speaking.
+- Wed video: urban student sim, 5th period science ("We only get to watch"; water color experiment) + City Streets ch.6 "who will?" -> H.E.L.P. sim. LinkedIn Wed = ch.6 commentary (USED).
+- Thu quote: "Assess mastery through real-world usage of that skill, as opposed to a flat, test-type assessment." -> books
+- Fri: WWYD series recap, 8 calls / 8 takeaways (10-slide carousel; YouTube video with 4). No new scenario: all 8 planned scenarios are used. Rob still needs to decide the Friday plan.
+- Sat parents: winter break family group chat book club (TRDL rows 191 "stronger, clearer, and wider", 180 "proficient readers")
+- Sun video: "Student scholars go beyond us to become experts in a topic that may not even exist yet!" (tedx-umd.jpg, 2nd use) -> speaking
+- LinkedIn Tue-Fri 12:30 (Mon taken by re-slotted garage door): tech setup; City Streets ch.6 science; SMART answer; WWYD 8 lessons.
+- Threads+Bluesky: 7. Pinterest: 7.
+- Songs: This Is My Name, Better Than I Was, Saints in the Sunlight, Every Version of You
+- Analytics at build (TikTok Nov 3-Dec 2): cruise/school-board 12,051; late candidate 2,321 (Interview Files #2); happy spray 1,864; TOOHAK 1,697; trombone 1,663; peanut-free 1,348; WWYD noise 1,102. Videos 110-180. Gumroad: 0 sales Nov 4-Dec 3 (93 product views, 76 direct).
