@@ -183,3 +183,17 @@ DSC_0071/0121/1281 (include other adults; crop to Rob only if used), IMG_7843.JP
 - Threads+Bluesky: 7. Pinterest: 7.
 - Songs: This Is My Name, Better Than I Was, Saints in the Sunlight, Every Version of You
 - Analytics at build (TikTok Nov 3-Dec 2): cruise/school-board 12,051; late candidate 2,321 (Interview Files #2); happy spray 1,864; TOOHAK 1,697; trombone 1,663; peanut-free 1,348; WWYD noise 1,102. Videos 110-180. Gumroad: 0 sales Nov 4-Dec 3 (93 product views, 76 direct).
+
+## Week of 2026-12-21 (files: week12_*; icons14.py). Built 2026-12-10, 28 posts SCHEDULED LIVE (standing approval), see week12_ids.json. Christmas week.
+- Mon 10:00 carousel: Interview Files #5, the candidates who did their homework ("I know you're into technology… new app I found"; "I heard the soccer team did really well this year"). USED. Still open from the book: perfume (one line only), reflection email with a better answer, "Do you have PD?" question, 1,000 resumes / million-dollar investment, "If I had more time" tip, stoplight/TpT "deal breaker" opinion, answer from the students' point of view.
+- Mon video: "Students used Google Scholar to ensure a healthy habitat for Pennsylvania state fish." -> VIC lesson planner
+- Tue carousel: the Disney recruiter conversation (leadership through volunteering; water table vs relay committee). USED (also LinkedIn Tue). CTA speaking. Tags #studentteacher #futureteacher #educationmajor.
+- Wed video: urban student sim, City Streets ch.8 gym, "Don't you want to hear why I shoved him?" / "It isn't my job to figure out what happened" / "numb or immune". USED (also LinkedIn Wed incl. time-out space idea). Still open in City Streets: ch.5 cafeteria + commentary, ch.1 front door/"full belly and feel safe", ch.2 1st period teacher who didn't listen, ch.9 consequence vs punishment ("Consistency is the key!"), ch.4 teacher wellbeing line. Never use ch.7, the ch.8 taunt, ch.9 beating, ch.10 ending statistic.
+- Thu (Christmas Eve) 10:00 quote: "Once they fall behind on the latest technologies, the learning curve will make it difficult to catch up." -> paid product Principal AI Starter Kit (first time as a caption CTA)
+- Fri (Christmas Day) 10:00: City Streets Final Thoughts, "The best way to fight hopelessness is to instill hope in a child" + four hopes. USED. Carousel TT/IG/FB, video YouTube only. No WWYD: all 8 planned scenarios used; Rob still owes a Friday plan.
+- Sat parents: new tablet under the tree (TRDL rows 195 "Soon, all books may be available online or on handheld devices", 188 "catch the desire to read")
+- Sun video: "Futurists realize if we don't start making changes now we are going to start losing the next generation." (headshot-gray.jpg, first use) -> speaking
+- LinkedIn Mon-Fri 12:30: homework candidates; Disney recruiter; City Streets ch.8 student voice; Thu dad's "let it go" interview advice + book dedication (USED); Fri Christmas hope.
+- Threads+Bluesky: 7. Pinterest: 7 (board ids now hard-coded in week12_posts.py).
+- Songs: Already Won, You're Safe Now, Better In The Quiet, One More Year of Light
+- Analytics at build (TikTok Nov 10-Dec 10): late candidate 2,330; happy spray 1,864; peanut-free 1,348; WWYD field trip 1,053; garage door WWYD 900; band travel 898 (47 likes); music teacher who wouldn't last 885 (39 likes). Videos 100-146. Gumroad: 0 sales Nov 11-Dec 10 (92 product views; WWYD deck 21, Write Record Release 17).

@@ -244,6 +244,7 @@ Numbers behind the strategy (Sep 10 - Oct 16 2026):
   Only three lessons so far; use a 3-lesson carousel or ask Rob for two more. Tribe: principals' kids / teachers' kids (#principalskid #teacherskid #schoolleaders).
 - Band-director travels (Rob's words, 2026-11-26), USED Tue 2026-12-08: performed under the Eiffel Tower, behind the Berlin Wall, in Lucerne; at the houses of Shakespeare and Mozart; traveled over the Saint Bernard Pass ("which has since closed": unclear, ask before using); "Join band!" He was the band director on these trips.
 - Still to ask: guitar/songwriting story; TEDx story; parent-quote question; Friday plan after WWYD 08 (re-run best performers or new scenarios).
+- 2026-12-10 run (week of 2026-12-21, Christmas week): Friday (Dec 25) was the City Streets "instill hope" carousel, not WWYD; Thu/Fri main posts moved to 10:00 AM for the holiday. Paid-product CTA went on the Thu quote (Principal AI Starter Kit). Unused book material is listed in used_topics.md under that week. Rob still hasn't answered the Friday plan.
 - 2026-12-03 run (week of 2026-12-14): Friday was a WWYD recap (8 takeaways) because no unused scenario is left (02 and 09 are never-use). Asked Rob again for the Friday plan. Interview book stories remain the best renewable source (see used_topics.md for the open list).
 
 ## Analytics snapshot 2026-10-20 (Oct 12-20)
