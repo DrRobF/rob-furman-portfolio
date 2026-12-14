@@ -32,10 +32,19 @@ def weeds(w=760, h=600):
         d.arc(S(380 - k * 14, 90 - k * 12, 480 + k * 14, 140 + k * 12), 200, 250, fill=GOLD, width=5 * SS)
     return _done(im, w, h)
 
+def long_carousel(prefix, cover, slides, end, art, end_art_xy, end_art_size=(400, 316)):
+    total = len(slides) + 2
+    art_cover(f'{prefix}-1.jpg', cover[0], cover[1], art.resize(cover[2]), cover[3], total=total, size=cover[4])
+    for i, (k, t, b) in enumerate(slides, start=2):
+        art_slide(f'{prefix}-{i}.jpg', i, total, k, t, b, art)
+    end_slide(f'{prefix}-{total}.jpg', total, total, *end)
+    add_art(f'{prefix}-{total}.jpg', art.resize(end_art_size), end_art_xy)
+
 art = weeds()
-carousel(f'{OUT}/thu-weeds', ('Lessons from Grandpap’s garden', 'My grandpap taught my dad, and then me, to pull the weeds. Here’s why.',
+long_carousel(f'{OUT}/thu-weeds', ('Lessons from Grandpap’s garden', 'My grandpap taught my dad, and then me, to pull the weeds. Here’s why.',
                               (640, 505), (220, 170), 76), [
     ('Not just ugly', 'Weeds aren’t just ugly.', 'Let them get out of hand, and they will absolutely kill an entire garden.'),
+    ('Don’t be fooled', 'Some weeds are actually pretty. Some even smell good.', 'They still choke out the garden.'),
     ('Under the ground', 'They ruin the soil and pull the nutrients away from the good plants.', 'Then the good plants starve.'),
     ('In a school', 'A school works the same way.', 'One weed of negativity can choke out a whole staff.'),
     ('The nutrients', 'It can suck the important nutrients right out of a school.', ''),
