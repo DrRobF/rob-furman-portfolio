@@ -197,3 +197,19 @@ DSC_0071/0121/1281 (include other adults; crop to Rob only if used), IMG_7843.JP
 - Threads+Bluesky: 7. Pinterest: 7 (board ids now hard-coded in week12_posts.py).
 - Songs: Already Won, You're Safe Now, Better In The Quiet, One More Year of Light
 - Analytics at build (TikTok Nov 10-Dec 10): late candidate 2,330; happy spray 1,864; peanut-free 1,348; WWYD field trip 1,053; garage door WWYD 900; band travel 898 (47 likes); music teacher who wouldn't last 885 (39 likes). Videos 100-146. Gumroad: 0 sales Nov 11-Dec 10 (92 product views; WWYD deck 21, Write Record Release 17).
+
+## Week of 2026-12-28 (files: week13_*; icons15.py). Built EARLY on Mon 2026-12-14 at Rob's live request ("fill out the schedule"), 27 posts SCHEDULED LIVE, see week13_ids.json. New Year's week.
+- Mon 10:00 carousel: Interview Files #6, the follow-up email with a better answer. USED (also LinkedIn Mon).
+- Mon video: "In the 21st century, teamwork takes the concept of leadership to a new dimension." -> VIC lesson planner
+- Tue carousel: my deal breaker as an interviewer (60 or 70 times; stoplight method 30 years; BrainPOP + TpT task card; "talk about something you created"). USED. CTA speaking.
+- Tue LinkedIn: "Do you have any questions for us?" (PD question, Google-able questions, pay). USED.
+- Wed video: City Streets ch.9 detention + consequence vs punishment + "Consistency is the key!" -> urban sim. USED.
+- Wed LinkedIn: City Streets ch.1 front door, "full belly and feel safe". USED.
+- Thu (NYE) 10:00 quote: "We now live in a knowledge economic state, where knowledge is more important than money." (MRR/TRDL row 183) -> books
+- Thu LinkedIn: City Streets intro reflection lines ("Was it perfect? Absolutely not...", handheld recorder). USED.
+- Fri (New Year's Day) 10:00 carousel + LinkedIn: article "AI Is Here. How Should Teaching Change?" (internet/Google/copy-paste; ride the horse; students write first, AI challenges; "That is a debate") -> paid Teacher Directed AI Prompts. USED.
+- Sat parents: New Year's family reading streak (TRDL row 171 "reluctant reader jobs... obsolete")
+- Sun video: "The ability to collaborate with multiple people in multiple locations will be a must." (tedx-prime.jpg, 2nd use) -> speaking
+- Songs: One Beat I Decide, Better Than I Was, Saints in the Sunlight
+- Still open: interview book perfume line, "If I had more time" tip, answer from the students' point of view, 1,000 resumes / million-dollar investment; City Streets ch.5 cafeteria, ch.2 first period teacher who didn't listen, ch.4 teacher wellbeing.
+- 2026-12-14: Sat 12-12 "who's marketing the books" carousel failed on TikTok (photo_pull_failed); re-posted TikTok-only Wed 12-16 10:00 (id 467542348).
