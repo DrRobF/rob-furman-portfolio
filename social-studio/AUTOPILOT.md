@@ -23,6 +23,12 @@ Rob: "from now on you will always post everything and assume its a go unless i s
 - Still send the review page after scheduling so Rob can pull or change anything.
 - Lesson: weeks of 2026-11-23 and 2026-11-30 sat as drafts and nothing posted Nov 23-30. On 2026-11-30 all 58 were scheduled live (Nov 23 week re-slotted into Dec 1-14 open slots).
 
+## STANDING RULE (Rob, 2026-12-14): never stop, swap boring for better
+Rob: "keep building, no need to ever stop really... take out boring posts to add new and better ones but if we fill up go on to the next week or add another slot in a particular day."
+- Never stop a run because the target week is full: build the first empty or partly filled week after it.
+- When Rob gives new stories, swap out the weakest scheduled posts (plain book-quote cards and quote videos first) with updateScheduledPost on the same post. If everything is full, add an extra slot on a day, keeping posts on the same network at least an hour apart and LinkedIn at one per weekday.
+- Check every story for anything negative, insensitive or controversial first (Rob asked; he killed the Germany beer story).
+
 ## Current content approach (approved by Rob; overrides anything below that conflicts) — updated 2026-11-10
 Rob approved this in his "Social media analysis and content plan" conversation. Every run follows it:
 1. **Facebook: free cross-post only (Rob, 2026-11-10).** Rob first dropped Facebook, then chose to keep it on as a
