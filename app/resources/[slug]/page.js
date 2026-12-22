@@ -37,9 +37,9 @@ export default function ProductPage({ params }) {
               <p className={styles.detailLead}>{product.summary}</p>
               <p className={styles.audience}>For {product.audience.toLowerCase()}</p>
               <div className={styles.purchaseBox}>
-                <div><span>Digital download</span><strong>${product.price}</strong></div>
-                <a className={styles.primaryButton} href={product.checkout} target="_blank" rel="noopener noreferrer">Buy on Gumroad <span aria-hidden="true">↗</span></a>
-                <small>Secure checkout and instant delivery through Gumroad. Final tax and currency appear there.</small>
+                <div><span>Digital download</span><strong>{product.price === 0 ? 'Free' : `$${product.price}`}</strong></div>
+                <a className={styles.primaryButton} href={product.checkout} target="_blank" rel="noopener noreferrer">{product.price === 0 ? 'Get it free on Gumroad' : 'Buy on Gumroad'} <span aria-hidden="true">↗</span></a>
+                <small>{product.price === 0 ? 'Instant delivery through Gumroad. Enter your email and the download is yours.' : 'Secure checkout and instant delivery through Gumroad. Final tax and currency appear there.'}</small>
               </div>
             </div>
           </div>

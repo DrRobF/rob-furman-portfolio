@@ -1,5 +1,28 @@
 export const products = [
   {
+    slug: 'band-director-lessons',
+    name: '5 Lessons Every Teacher Can Steal From the Band Director',
+    category: 'Free guide \u00b7 Teaching',
+    audience: 'Band directors, music teachers, and any classroom teacher',
+    price: 0,
+    thumbnail: '/products/band-lessons-thumb.webp',
+    cover: '/products/band-lessons-cover.webp',
+    checkout: 'https://drrobfurman.gumroad.com/l/qzkozh',
+    summary: 'Five things a rehearsal room teaches you that no education class ever will, each with a specific move you can use next week.',
+    story: 'My first teaching job put me in a room with a hundred teenagers, every one of them holding a noise maker, and told me to make music. That room taught me more about teaching than any education class I ever sat in \u2014 not because band is special, but because band is exposed. Everything hidden in a regular classroom is out loud in a band room. Twenty years later I read lesson plans from a principal\u2019s chair and keep noticing that the best teachers in my building are doing what band directors do. Most of them never picked up an instrument.',
+    intro: 'Four pages, no fluff. Each lesson ends with a \u201csteal this\u201d you can run in your own room without changing anything else about how you teach.',
+    includes: [
+      'A four-page printable PDF, plus an editable Markdown version',
+      'Five lessons, each with a concrete \u201csteal this\u201d move',
+      'A one-week starting point if you only do one thing',
+    ],
+    usefulFor: ['Making student thinking visible fast', 'Differentiating without extra planning', 'Reteaching one broken step instead of a whole unit'],
+    note: 'Written for any classroom teacher. No musical background needed.',
+    license: 'Free to use and to share with colleagues.',
+    related: '/resources/write-record-release',
+    relatedLabel: 'Teach music? See the full songwriting course',
+  },
+  {
     slug: 'write-record-release',
     name: 'Write, Record, Release: A 16-Week AI Songwriting Course',
     category: 'Full course · Music',
