@@ -5463,3 +5463,18 @@ p {
 .launch-banner-text { flex: 1 1 auto; }
 .launch-banner-link { color: #ffb238; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .launch-banner-link:hover, .launch-banner-link:focus-visible { color: #fff; }
+
+/* /start — link-in-bio page. Two audiences land here from very different posts,
+   so each lane is visually distinct without relying on hue alone. */
+.start-intro { max-width: 46rem; }
+.start-lane { border-left: 6px solid var(--line); }
+.start-lane-gold { border-left-color: var(--help-gold); }
+.start-lane-blue { border-left-color: var(--accent); }
+.start-lane-heading { margin: 0; font-size: 1.35rem; }
+.start-lane-who { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.95rem; }
+.start-offer { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1.25rem; }
+.start-tag { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.start-offer-title { margin: 0.4rem 0 0.35rem; font-size: 1.08rem; line-height: 1.3; }
+.start-offer-blurb { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.95rem; }
+.start-more-heading { font-size: 1rem; color: var(--muted); margin-bottom: 0.6rem; }
+.start-more-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
