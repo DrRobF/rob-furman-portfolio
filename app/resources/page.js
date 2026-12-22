@@ -44,7 +44,7 @@ export default function ResourcesPage() {
                   <h3><Link href={`/resources/${product.slug}`}>{product.name}</Link></h3>
                   <p className={styles.cardSummary}>{product.summary}</p>
                   <div className={styles.cardBottom}>
-                    <span className={styles.price}>${product.price}</span>
+                    <span className={styles.price}>{product.price === 0 ? 'Free' : `$${product.price}`}</span>
                     <Link className={styles.cardLink} href={`/resources/${product.slug}`}>See what’s inside <span aria-hidden="true">→</span></Link>
                   </div>
                 </div>
