@@ -236,3 +236,19 @@ DSC_0071/0121/1281 (include other adults; crop to Rob only if used), IMG_7843.JP
 - headshot-gray.jpg is only 320x480: too small for video, don't use.
 - Analytics at build (TikTok Nov 17-Dec 17): late candidate 2,330; happy spray 1,864; peanut-free 1,348; field trip WWYD 1,054; music teacher 1,028; band travel 916; garage door 903; SMART answer 804; tech setup 780. Book-quote videos 97-147. Gumroad: 0 sales Nov 18-Dec 17.
 - Sweep 12-17: no drafts Dec 10-Jan 17; only failure was the Dec 12 TikTok post (already re-posted Dec 16). Jan 11-17 is empty: the 12-24 run should build it.
+
+## Week of 2027-01-11 (files: week15_*; icons17.py; horse_story.py). Built 2026-12-24, 27 posts SCHEDULED LIVE (standing approval), see week15_ids.json.
+- Mon 10:00 carousel: Interview Files #8, never say "If I had more time…" (hand over written extensions; ask real students' names). USED (also LinkedIn Mon). The interview book now has NO unused Rob tips except the perfume line (skip).
+- Mon video: "Project-based learning engages your students and sparks their creativity." (FRC row 79) -> VIC lesson planner
+- Tue carousel: the textbook is not the curriculum (Rob's own stated view, memory /topics/teaching-philosophy: standards via curriculum maps, teacher picks resources; "would crumble" softened to "could you still teach the standard?"). USED (also LinkedIn Tue). CTA speaking.
+- Wed video: H.E.L.P. course, Team & Systems Leadership ("Everything routes to you"; A decision rights / B initiative / C too available; "If everything depends on you, the system is fragile"). USED. LinkedIn Wed = poll. Unused modules still: Reality Anchoring (rumor after a student incident: sensitive, skip), Instructional & Academic, Vision & Change.
+- Thu quote: "Digital literacy is the ability to use current and future technologies…which tasks." (FRC row 11) -> books
+- Thu LinkedIn: Dad's riding lesson "give the horse its head". USED.
+- Fri carousel: Difficult Conversations Prep Kit, 4 things before a tense parent meeting (from the product page copy only). USED (also LinkedIn Fri). Paid-product CTA.
+- Sat parents: "Reluctant reader? Make them a writer" (TRDL row 173 "Technology has taken the writing process to the extreme…")
+- Sun video: "If we don't use technology to facilitate learning experiences, we aren't doing our jobs." (TRDL row 196) with the 2015 virtual-world VSTE screenshot (photos/2015-03-09_VSTE…jpg, first use) -> speaking
+- Songs: Already Won, Better In The Quiet, One More Year of Light
+- Threads+Bluesky: 7. Pinterest: 7.
+- 2026-12-24 SWAP: Thu 2027-01-07 17:52 knowledge-economy quote card (row 183) replaced by Dad's riding lesson "give the horse its head" carousel (DSC_1291.jpg photo of Rob on a horse, children cropped out) + Threads/Bluesky 18:30 + pin 09:15. Same uuids. Row 183 is free again. Horse story now USED everywhere.
+- Rob's own session (Dec 22) added 19:00 IG/TT band posts on Dec 28, Dec 30, Jan 3, Jan 6 promoting the free band-director guide (measure 42 / reteach one broken step; first season in Baltimore where more people came to see the band than the team; Berlin; band director = administrator). Treat those topics as USED. A "Media pipeline test — will be replaced" TikTok draft sits on Dec 28 16:30: left as a draft (Rob's test).
+- Analytics at build (TikTok Nov 24-Dec 24): music teacher who wouldn't last 1,035; band travel 936; garage door WWYD 903; SMART answer 864; tech setup 783; smartboard hot take 661; school-board PD quote 526. Book-quote videos 97-148. Gumroad: 0 sales Nov 25-Dec 24 (Principal AI Starter Kit 12 views, WWYD deck 11).
